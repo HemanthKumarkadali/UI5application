@@ -1,0 +1,61 @@
+<mvc:View controllerName="com.insurance.claimsClaimsManagement.controller.serviceProvider.QueryClaim" xmlns:mvc="sap.ui.core.mvc"
+	xmlns="sap.m" xmlns:l="sap.ui.layout" displayBlock="true">
+	<Page title="Query Claim" showNavButton="false" class="queryClaimPage">
+		<content>
+			<VBox class="searchContent">
+				<Title text="Search Claim Details" level="H2" class="sapUiTinyMarginBottom"/>
+				<Text text="Search claims raised by your provider by claim number, policy/certificate number or date range." class="sapUiSmallMarginBottom"/>
+				<Panel headerText="Claim Search" class="searchCard sapUiSmallMarginBottom">
+					<content>
+						<VBox>
+							<l:Grid defaultSpan="XL6 L6 M6 S12" hSpacing="1" vSpacing="1">
+								<VBox>
+									<Label text="Claim No"/>
+									<Input id="claimIdInput" placeholder="Enter claim no (e.g. CLM1001)" width="100%" submit="onSearchClaim"/>
+								</VBox>
+								<VBox>
+									<Label text="Policy No"/>
+									<Input id="externalClaimInput" placeholder="Enter policy no (e.g. POL2024001)" width="100%" submit="onSearchClaim"/>
+								</VBox>
+								<VBox>
+									<Label text="Certificate No"/>
+									<Input id="certificateNoInput" placeholder="Enter certificate no (e.g. CERT2024001)" width="100%" submit="onSearchClaim"/>
+								</VBox>
+								<VBox visible="true"><layoutData><l:GridData visibleOnSmall="false"/></layoutData></VBox>
+								<VBox>
+									<Label text="From Date"/>
+									<DatePicker id="fromDatePicker" placeholder="dd-MM-yyyy" displayFormat="dd-MM-yyyy" valueFormat="yyyy-MM-dd" width="100%"/>
+								</VBox>
+								<VBox>
+									<Label text="To Date"/>
+									<DatePicker id="toDatePicker" placeholder="dd-MM-yyyy" displayFormat="dd-MM-yyyy" valueFormat="yyyy-MM-dd" width="100%"/>
+								</VBox>
+							</l:Grid>
+							<HBox justifyContent="End" class="sapUiSmallMarginTop">
+								<Button text="Search" icon="sap-icon://search" type="Emphasized" press="onSearchClaim"/>
+							</HBox>
+						</VBox>
+					</content>
+				</Panel>
+				<Panel headerText="Claim Information" visible="{query>/showResult}" class="searchCard">
+					<content>
+						<VBox>
+							<ObjectIdentifier title="{query>/claimId}" text="Claim Reference Number"/>
+							<ObjectStatus title="Status" text="{query>/status}"
+								state="{path: 'query>/status', formatter: '.formatStatusState'}"
+								class="sapUiSmallMarginTop"/>
+							<l:Grid defaultSpan="L4 M6 S12" hSpacing="1" vSpacing="1" class="sapUiSmallMarginTop" width="100%">
+								<VBox><Label text="Policy Holder"/><Text text="{query>/holder}"/></VBox>
+								<VBox><Label text="Claim Type"/><Text text="{query>/claimType}"/></VBox>
+								<VBox><Label text="Total Claimed (₹)"/><Text text="{query>/totalAmount}"/></VBox>
+							</l:Grid>
+							<Text text="{query>/message}" class="sapUiSmallMarginTop"/>
+							<Button text="View Full Status Timeline" icon="sap-icon://tracking" type="Emphasized"
+								press="onTrackClaim" class="sapUiSmallMarginTop"/>
+						</VBox>
+					</content>
+				</Panel>
+			</VBox>
+		</content>
+	</Page>
+</mvc:View>

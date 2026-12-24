@@ -1,0 +1,80 @@
+<mvc:View controllerName="com.insurance.claimsClaimsManagement.controller.shared.ClaimTracker"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:layout="sap.ui.layout"
+	displayBlock="true">
+	<Page id="claimTrackerPage" title="Claim Status Tracker" class="claimTrackerPage" enableScrolling="true">
+		<content>
+			<VBox width="95%" class="sapUiMediumMargin" alignItems="Stretch">
+
+				<HBox alignItems="Center" justifyContent="SpaceBetween" wrap="Wrap"
+					class="sapUiSmallMarginBottom">
+					<VBox>
+						<Title text="Claim Status Tracker" level="H2"/>
+						<Text text="Complete claim information and live status history for {detail>/claimId}"/>
+					</VBox>
+					<HBox alignItems="Center">
+						<Button text="Back to Claims" icon="sap-icon://nav-back" type="Transparent"
+							press="onNavBackToList"/>
+					</HBox>
+				</HBox>
+
+				<!-- INSURER STATUS UPDATE CONTROLS -->
+				<Panel headerText="Update Claim Status (Insurance Company Only)"
+					visible="{app>/showStatusUpdate}" class="statusUpdatePanel sapUiSmallMarginBottom">
+					<content>
+						<VBox class="sapUiSmallMargin" width="100%">
+							<HBox alignItems="End" wrap="Wrap">
+								<VBox width="14rem" class="sapUiSmallMarginEnd">
+									<Label text="New Status" required="true"/>
+									<Select id="newStatusSelect" width="100%" selectedKey="Under Review">
+										<core:Item key="Submitted" text="Submitted"/>
+										<core:Item key="Under Review" text="Under Review"/>
+										<core:Item key="Document Verification" text="Document Verification"/>
+										<core:Item key="On Hold" text="On Hold"/>
+										<core:Item key="Approved" text="Approved"/>
+										<core:Item key="Settled" text="Settled"/>
+										<core:Item key="Rejected" text="Rejected"/>
+										<core:Item key="Cancelled" text="Cancelled"/>
+									</Select>
+								</VBox>
+								<VBox width="22rem" class="sapUiSmallMarginEnd">
+									<Label text="Remarks / Reason"/>
+									<Input id="statusRemarksInput" width="100%"
+										placeholder="Add remark for the status change"/>
+								</VBox>
+								<Button text="Update Status" icon="sap-icon://save" type="Emphasized"
+									press="onUpdateStatus" class="sapUiSmallMarginBottom"/>
+							</HBox>
+						</VBox>
+					</content>
+				</Panel>
+
+				<layout:Grid width="100%" defaultSpan="XL7 L7 M12 S12" hSpacing="1" vSpacing="1">
+					<Panel headerText="Claim Information" class="claimDetailSubPanel">
+						<content>
+							<core:Fragment fragmentName="com.insurance.claimsClaimsManagement.view.fragments.ClaimSummary"
+								type="XML"/>
+						</content>
+					</Panel>
+					<Panel headerText="Status Tracking Timeline" class="claimDetailSubPanel">
+						<content>
+							<VBox class="sapUiSmallMargin" width="100%">
+								<Label text="Current State"/>
+								<ObjectStatus text="{detail>/status}"
+									state="{path: 'detail>/status', formatter: '.formatStatusState'}"
+									icon="{path: 'detail>/status', formatter: '.formatStatusIcon'}"
+									class="claimTrackerCurrentStatus sapUiSmallMarginBottom"/>
+								<Text text="{detail>/statusDescription}" class="sapUiSmallMarginBottom"/>
+								<core:Fragment fragmentName="com.insurance.claimsClaimsManagement.view.fragments.ClaimTimeline"
+									type="XML"/>
+							</VBox>
+						</content>
+					</Panel>
+				</layout:Grid>
+
+			</VBox>
+		</content>
+	</Page>
+</mvc:View>

@@ -1,0 +1,38 @@
+
+<mvc:View
+    controllerName="com.insurance.claimsClaimsManagement.controller.serviceProvider.Home"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+    <Page title="Home" showHeader="false">
+        <content>
+            <VBox
+                width="100%"
+                height="100%"
+                justifyContent="Center"
+                alignItems="Center">
+
+                <Title
+                    text="Welcome to Claims Management"
+                    level="H1"/>
+
+                <Text
+                    text="Manage your insurance claims with ease."/>
+
+                <HBox class="sapUiMediumMarginTop" justifyContent="Center" wrap="Wrap">
+                    <Button
+                        text="Create New Claim"
+                        icon="sap-icon://add"
+                        type="Emphasized"
+                        press="onCreateClaim"
+                        class="sapUiSmallMarginEnd"/>
+                    <Button
+                        text="View My Raised Claims"
+                        icon="sap-icon://tracking"
+                        press="onViewMyClaims"/>
+                </HBox>
+
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

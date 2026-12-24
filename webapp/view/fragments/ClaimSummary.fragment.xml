@@ -1,0 +1,109 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:layout="sap.ui.layout">
+	<VBox width="100%" class="claimSummaryBox">
+
+		<HBox width="100%" alignItems="Center" justifyContent="SpaceBetween" wrap="Wrap"
+			class="sapUiSmallMarginBottom">
+			<VBox>
+				<ObjectIdentifier title="{detail>/claimId}" text="Claim Reference Number"
+					titleActive="false"/>
+				<ObjectStatus text="{detail>/status}"
+					state="{path: 'detail>/status', formatter: '.formatStatusState'}"
+					icon="{path: 'detail>/status', formatter: '.formatStatusIcon'}"
+					class="sapUiTinyMarginTop"/>
+			</VBox>
+			<VBox alignItems="End">
+				<Label text="Total Claimed Amount"/>
+				<Text text="₹ {path: 'detail>/totalAmount', formatter: '.formatCurrency'}"
+					class="claimSummaryAmount"/>
+				<Text text="Approved: ₹ {path: 'detail>/approvedAmount', formatter: '.formatCurrency'}"
+					class="claimSummaryApproved"/>
+			</VBox>
+		</HBox>
+
+		<Text text="{detail>/statusDescription}" class="claimStatusDescription sapUiSmallMarginBottom"/>
+
+		<layout:Grid defaultSpan="L4 M6 S12" hSpacing="1" vSpacing="1" width="100%">
+			<VBox>
+				<Label text="Policy Number"/>
+				<Text text="{detail>/policyNumber}"/>
+			</VBox>
+			<VBox>
+				<Label text="Policy Holder"/>
+				<Text text="{detail>/firstName} {detail>/lastName}"/>
+			</VBox>
+			<VBox>
+				<Label text="Claim Type"/>
+				<Text text="{detail>/claimType}"/>
+			</VBox>
+			<VBox>
+				<Label text="Claim Date"/>
+				<Text text="{path: 'detail>/claimDate', formatter: '.formatDate'}"/>
+			</VBox>
+			<VBox>
+				<Label text="Incident Date"/>
+				<Text text="{path: 'detail>/incidentDate', formatter: '.formatDate'}"/>
+			</VBox>
+			<VBox>
+				<Label text="Gender / Date of Birth"/>
+				<Text text="{detail>/gender} · {path: 'detail>/dob', formatter: '.formatDate'}"/>
+			</VBox>
+			<VBox>
+				<Label text="Service Provider"/>
+				<Text text="{detail>/providerName} ({detail>/providerId})"/>
+			</VBox>
+			<VBox>
+				<Label text="Provider Type"/>
+				<Text text="{detail>/providerType}"/>
+			</VBox>
+			<VBox>
+				<Label text="Provider Contact"/>
+				<Text text="{detail>/providerPhone} · {detail>/providerEmail}"/>
+			</VBox>
+			<VBox>
+				<Label text="Created By"/>
+				<Text text="{detail>/createdBy}"/>
+			</VBox>
+			<VBox>
+				<Label text="Submitted At"/>
+				<Text text="{path: 'detail>/createdAt', formatter: '.formatDateTime'}"/>
+			</VBox>
+			<VBox>
+				<Label text="Last Updated"/>
+				<Text text="{path: 'detail>/updatedAt', formatter: '.formatDateTime'}"/>
+			</VBox>
+		</layout:Grid>
+
+		<Text text="{detail>/remarks}" class="claimRemarks sapUiSmallMarginTop sapUiSmallMarginBottom"/>
+
+		<Table width="100%" items="{detail>/items}" noDataText="No line items" class="claimItemsTable">
+			<headerToolbar>
+				<Toolbar height="2.75rem">
+					<Title text="Claim Line Items" level="H4"/>
+					<ToolbarSpacer/>
+					<Text text="Total: ₹ {path: 'detail>/totalAmount', formatter: '.formatCurrency'}"/>
+				</Toolbar>
+			</headerToolbar>
+			<columns>
+				<Column width="22%"><Text text="Service / Treatment"/></Column>
+				<Column width="14%" minScreenWidth="Tablet" demandPopin="true"><Text text="Service Date"/></Column>
+				<Column width="12%" minScreenWidth="Tablet" demandPopin="true"><Text text="ICD Code"/></Column>
+				<Column width="16%" minScreenWidth="Tablet" demandPopin="true"><Text text="Benefit Type"/></Column>
+				<Column width="10%" hAlign="End"><Text text="Unit"/></Column>
+				<Column width="18%" hAlign="End"><Text text="Billed Amount (₹)"/></Column>
+			</columns>
+			<items>
+				<ColumnListItem>
+					<cells>
+						<Text text="{detail>service}"/>
+						<Text text="{path: 'detail>serviceDate', formatter: '.formatDate'}"/>
+						<Text text="{detail>icdCode}"/>
+						<Text text="{detail>benefitType}"/>
+						<Text text="{detail>qty}"/>
+						<Text text="{path: 'detail>billedAmount', formatter: '.formatCurrency'}"/>
+					</cells>
+				</ColumnListItem>
+			</items>
+		</Table>
+
+	</VBox>
+</core:FragmentDefinition>

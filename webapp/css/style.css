@@ -1,0 +1,912 @@
+/* =================================
+   HEADER
+================================= */
+
+.appHeader {
+    background-color: #123B5D !important;
+    border-bottom: 1px solid #1D4B70 !important;
+    height: 3.5rem !important;
+    box-sizing: border-box !important;
+}
+
+.appHeader .sapMTitle {
+    color: #FFFFFF !important;
+    font-weight: bold !important;
+}
+
+.appHeader .sapMBtnIcon,
+.appHeader .sapMBtnContent {
+    color: #FFFFFF !important;
+}
+
+.appHeader .sapMBtn:hover > .sapMBtnInner {
+    background-color: #1D4B70 !important;
+}
+
+
+/* =================================
+   MENU BUTTON
+================================= */
+
+.menuToggleButton .sapMBtnIcon {
+    color: #FFFFFF !important;
+}
+
+.menuToggleButton:hover > .sapMBtnInner {
+    background-color: #1D4B70 !important;
+}
+
+.menuToggleButton .sapMBtnInner:focus,
+.menuToggleButton .sapMBtnInner:focus-visible {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+
+/* =================================
+   SIDEBAR BACKGROUND
+================================= */
+
+.sideNavPage,
+.sideNavPage .sapMPageBgStandard {
+    background-color: #123B5D !important;
+}
+
+.sideNavList,
+.sideNavList .sapMListUl {
+    background-color: transparent !important;
+    padding: 12px 6px !important;
+}
+
+
+/* =================================
+   SIDEBAR NAVIGATION ITEMS
+================================= */
+
+.sideNavList .sapMLIB {
+    background-color: rgba(255, 255, 255, 0.88) !important;
+    border: 1px solid rgba(255, 255, 255, 0.65) !important;
+    border-radius: 8px !important;
+    min-height: 2.7rem !important;
+    height: 2.7rem !important;
+    margin: 0 0 11px 0 !important;
+    box-sizing: border-box !important;
+    transition: background-color 0.2s ease;
+}
+
+
+/* NAVIGATION TEXT */
+
+.sideNavList .sapMSLITitleOnly,
+.sideNavList .sapMSLITitle {
+    color: #243B5A !important;
+    font-size: 0.88rem !important;
+    font-weight: 500 !important;
+    white-space: nowrap !important;
+}
+
+
+/* NAVIGATION ICONS */
+
+.sideNavList .sapUiIcon {
+    color: #34577D !important;
+    font-size: 1rem !important;
+}
+
+
+/* HOVER EFFECT */
+
+.sideNavList .sapMLIB:hover {
+    background-color: #FFFFFF !important;
+    border-color: #FFFFFF !important;
+}
+
+
+/* =================================
+   SELECTED NAVIGATION ITEM
+================================= */
+
+.sideNavList .sapMLIBSelected {
+    background-color: #FFFFFF !important;
+    border: 1px solid #FFFFFF !important;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12) !important;
+}
+
+.sideNavList .sapMLIBSelected .sapMSLITitleOnly,
+.sideNavList .sapMLIBSelected .sapMSLITitle,
+.sideNavList .sapMLIBSelected .sapUiIcon {
+    color: #172B4D !important;
+
+}
+
+
+
+
+/* =================================
+   EXPANDED SIDEBAR
+================================= */
+
+@media screen and (min-width: 768px) {
+    .claimsSplitApp .sapMSplitContainerMaster {
+        width: 15rem !important;
+        min-width: 15rem !important;
+    }
+
+    .claimsSplitApp .sapMSplitContainerDetail {
+        width: calc(100% - 15rem) !important;
+    }
+}
+
+
+/* =================================
+   COLLAPSED SIDEBAR
+================================= */
+
+@media screen and (min-width: 768px) {
+    .claimsSplitApp.sidebarCollapsed .sapMSplitContainerMaster {
+        width: 4.5rem !important;
+        min-width: 4.5rem !important;
+    }
+
+    .claimsSplitApp.sidebarCollapsed .sapMSplitContainerDetail {
+        width: calc(100% - 4.5rem) !important;
+    }
+
+    /* Hide navigation labels */
+    .claimsSplitApp.sidebarCollapsed .sideNavList .sapMSLITitleOnly,
+    .claimsSplitApp.sidebarCollapsed .sideNavList .sapMSLITitle {
+        display: none !important;
+    }
+
+    /* Center navigation items */
+    .claimsSplitApp.sidebarCollapsed .sideNavList .sapMLIB {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+    }
+
+    /* Center icons */
+    .claimsSplitApp.sidebarCollapsed .sideNavList .sapMSLIImgIcon {
+        margin: 0 !important;
+    }
+
+    .claimsSplitApp.sidebarCollapsed .sideNavList .sapMSLI {
+        padding: 0 !important;
+    }
+}
+
+
+.menuToggleButton .sapMBtnInner,
+.menuToggleButton .sapMBtnInner:focus,
+.menuToggleButton .sapMBtnInner:active,
+.menuToggleButton .sapMBtnInner:focus-visible {
+    outline: none !important;
+    box-shadow: none !important;
+    border: none !important;
+}
+
+.menuToggleButton .sapMFocusable:focus {
+    outline: none !important;
+    font-weight: bold;
+}
+
+.lightPlaceholder .sapMSltLabel {
+    color: #A6A6A6 !important;
+}
+
+
+/* =========================================
+   DASHBOARD BACKGROUND
+========================================= */
+
+.dashboardPage .sapMPageBgStandard {
+    background-color: #EEF3F8 !important;
+}
+
+.dashboardContainer {
+    width: 100%;
+    padding: 25px 30px;
+    background-color: #EEF3F8;
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   DASHBOARD HEADING
+========================================= */
+
+.dashboardHeading {
+    margin-bottom: 18px;
+}
+
+.dashboardHeading .sapMTitle {
+    color: #123B5D;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.dashboardHeading .sapMText {
+    color: #4A6583;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+
+/* =========================================
+   KPI CARDS
+========================================= */
+
+.kpiContainer {
+    width: 100%;
+    margin-bottom: 40px;
+}
+
+.kpiCard {
+    width: 18%;
+    min-width: 170px;
+    height: 195px;
+    padding: 18px;
+    margin-bottom: 15px;
+    background-color: #ffffff;
+    border: 1px solid #D5E2EF;
+    border-radius: 17px;
+    box-shadow: 0 2px 8px rgba(18, 59, 93, 0.10);
+    box-sizing: border-box;
+    border-top: 4px solid #123B5D;
+}
+
+.kpiTitle {
+    color: #123B5D;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.kpiDescription {
+    color: #5F7690;
+    font-size: 13px;
+    margin-top: 3px;
+}
+
+.kpiValueContainer {
+    margin-top: 48px;
+    align-items: center;
+}
+
+.kpiIcon {
+    font-size: 29px;
+    color: #34577D !important;
+    margin-right: 9px;
+}
+
+.kpiValueContainer .sapMObjectNumberText {
+    font-size: 34px;
+    font-weight: 400;
+}
+
+
+/* =========================================
+   ANALYTICS HEADING
+========================================= */
+
+.analyticsHeading {
+    color: #123B5D;
+    font-size: 19px;
+    font-weight: bold;
+    margin-bottom: 18px;
+}
+
+
+/* =========================================
+   ANALYTICS GRID AND CHART PANELS
+========================================= */
+
+.analyticsGrid {
+    width: 100%;
+}
+
+.chartPanel {
+    width: 100% !important;
+    margin: 0 0 15px 0 !important;
+    background-color: #ffffff;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(18, 59, 93, 0.10);
+    box-sizing: border-box;
+    border: 1px solid #D5E2EF;
+}
+
+.chartPanel .sapMPanelHdr {
+    color: #123B5D;
+    font-size: 16px;
+    font-weight: bold;
+    background-color: #ffffff;
+    border-bottom: 1px solid #D5E2EF;
+    padding-left: 18px;
+}
+
+.chartPanel .sapMPanelContent {
+    background-color: #ffffff;
+    padding: 12px;
+    box-sizing: border-box;
+}
+
+.chartPanel .sapVizFrame {
+    width: 100% !important;
+}
+
+
+/* =========================================
+   YEARLY CLAIMS CHART
+========================================= */
+
+.yearlyChartPanel {
+    width: 100% !important;
+    margin-top: 15px;
+    margin-bottom: 20px;
+    background-color: #ffffff;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(18, 59, 93, 0.10);
+    box-sizing: border-box;
+    border: 1px solid #D5E2EF;
+}
+
+.yearlyChartPanel .sapMPanelHdr {
+    color: #123B5D;
+    font-size: 16px;
+    font-weight: bold;
+    background-color: #ffffff;
+    border-bottom: 1px solid #D5E2EF;
+    padding-left: 18px;
+}
+
+.yearlyChartPanel .sapMPanelContent {
+    background-color: #ffffff;
+    padding: 12px;
+    box-sizing: border-box;
+}
+
+.yearlyChartPanel .sapVizFrame {
+    width: 100% !important;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media screen and (max-width: 900px) {
+
+    .dashboardContainer {
+        padding: 20px;
+    }
+
+    .kpiCard {
+        width: 30%;
+    }
+
+    .chartPanel {
+        width: 100% !important;
+    }
+}
+
+@media screen and (max-width: 600px) {
+
+    .dashboardContainer {
+        padding: 15px;
+    }
+
+    .kpiCard {
+        width: 100%;
+        margin-bottom: 12px;
+    }
+
+    .chartPanel {
+        width: 100% !important;
+    }
+}
+
+
+/* KPI numbers: one navy instead of green / orange / red */
+.kpiValueContainer .sapMObjectNumber,
+.kpiValueContainer .sapMObjectNumber * {
+    color: #123B5D !important;
+}
+
+/* Panel titles */
+.chartPanel .sapMPanelHdr .sapMTitle,
+.yearlyChartPanel .sapMPanelHdr .sapMTitle {
+    color: #123B5D;
+}
+
+
+/* =================================
+   LOGIN PAGE BACKGROUND
+================================= */
+
+.loginBackground,
+.loginBackground .sapMPageBgStandard {
+    background: linear-gradient(135deg, #EAF1F8 0%, #D5E2EF 100%) !important;
+    height: 100% !important;
+}
+
+
+/* =================================
+   LOGIN PANEL
+================================= */
+
+.loginPanel {
+    background-color: #FFFFFF !important;
+    width: 420px !important;
+    max-width: 90% !important;
+    padding: 2.5rem 2rem !important;
+    border-radius: 14px !important;
+    box-sizing: border-box !important;
+    box-shadow: 0 8px 28px rgba(18, 59, 93, 0.15) !important;
+}
+
+
+/* LOGIN TITLE */
+
+.loginPanel .sapMTitle {
+    color: #123B5D !important;
+    font-weight: 700 !important;
+    text-align: center !important;
+    font-size: 1.35rem !important;
+}
+
+.loginPanel .sapMText {
+    color: #64748B !important;
+    font-size: 0.9rem !important;
+}
+
+
+/* =================================
+   INPUT LABELS
+================================= */
+
+.loginPanel .sapMLabel {
+    color: #243B5A !important;
+    font-weight: 600 !important;
+    margin-bottom: 0.4rem !important;
+}
+
+
+/* INPUT FIELDS */
+
+.loginPanel .sapMInputBase {
+    width: 100% !important;
+}
+
+.loginPanel .sapMInputBaseInner {
+    height: 2.8rem !important;
+    border: 1px solid #CBD5E1 !important;
+    border-radius: 6px !important;
+    background-color: #F8FAFC !important;
+    padding-left: 0.75rem !important;
+    box-sizing: border-box !important;
+}
+
+.loginPanel .sapMInputBaseInner:focus {
+    border-color: #123B5D !important;
+    box-shadow: 0 0 0 2px rgba(18, 59, 93, 0.12) !important;
+}
+
+
+/* =================================
+   LOGIN BUTTON
+================================= */
+
+.loginButton {
+    width: 100% !important;
+}
+
+.loginButton .sapMBtnInner {
+    background-color: #123B5D !important;
+    border: 1px solid #123B5D !important;
+    border-radius: 6px !important;
+    height: 2.8rem !important;
+    text-shadow: none !important;
+}
+
+.loginButton .sapMBtnContent {
+    color: #FFFFFF !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.5px !important;
+}
+
+.loginButton:hover .sapMBtnInner {
+    background-color: #1D4B70 !important;
+    border-color: #1D4B70 !important;
+}
+
+
+/* =================================
+   LOGIN RESPONSIVE DESIGN
+================================= */
+
+@media screen and (max-width: 600px) {
+    .loginPanel {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 2rem 1.25rem !important;
+    }
+
+    .loginPanel .sapMTitle {
+        font-size: 1.1rem !important;
+    }
+}
+
+
+/* HIDE SIDEBAR DURING LOGIN */
+
+.claimsSplitApp.loginMode .sapMSplitContainerMaster {
+    display: none !important;
+}
+
+.claimsSplitApp.loginMode .sapMSplitContainerDetail {
+    width: 100% !important;
+    left: 0 !important;
+}
+
+/* =========================================
+   ALL CLAIMS AND CREATE CLAIM PAGES
+   (everything right of the sidebar, except login)
+========================================= */
+
+/* Page background and title bar */
+.claimsSplitApp:not(.loginMode) .sapMSplitContainerDetail .sapMPageBgStandard {
+    background-color: #EEF3F8 !important;
+}
+
+.claimsSplitApp:not(.loginMode) .sapMSplitContainerDetail .sapMPageHeader {
+    background-color: #FFFFFF !important;
+    border-bottom: 1px solid #D5E2EF !important;
+}
+
+/* Titles and labels */
+.claimsSplitApp:not(.loginMode) .sapMSplitContainerDetail .sapMTitle,
+.claimsSplitApp:not(.loginMode) .sapMSplitContainerDetail .sapUiFormTitle {
+    color: #123B5D !important;
+}
+
+.claimsSplitApp:not(.loginMode) .sapMSplitContainerDetail .sapMLabel {
+    color: #243B5A;
+}
+
+/* Table */
+.claimsSplitApp .sapMSplitContainerDetail .sapMListTblHeader,
+.claimsSplitApp .sapMSplitContainerDetail .sapMListTblHeader > * {
+    background-color: #DCE7F2 !important;
+}
+
+.claimsSplitApp .sapMSplitContainerDetail .sapMListTblHeader .sapMText,
+.claimsSplitApp .sapMSplitContainerDetail .sapMListTblHeader .sapMLabel {
+    color: #123B5D !important;
+    font-weight: bold !important;
+}
+
+.claimsSplitApp .sapMSplitContainerDetail .sapMListTblRow:hover {
+    background-color: #F1F6FB !important;
+}
+
+.claimsSplitApp .sapMSplitContainerDetail .sapMGrowingListTrigger * {
+    color: #123B5D !important;
+}
+
+/* Input focus */
+.claimsSplitApp:not(.loginMode) .sapMSplitContainerDetail .sapMInputBaseContentWrapper:focus-within {
+    border-color: #123B5D !important;
+}
+
+/* Main buttons: Add Item, Submit Claim */
+.claimsSplitApp:not(.loginMode) .sapMSplitContainerDetail .sapMBtnInner.sapMBtnEmphasized,
+.claimsSplitApp:not(.loginMode) .sapMSplitContainerDetail .sapMBtnInner.sapMBtnAccept {
+    background-color: #123B5D !important;
+    border-color: #123B5D !important;
+    color: #FFFFFF !important;
+    text-shadow: none !important;
+}
+
+.claimsSplitApp:not(.loginMode) .sapMSplitContainerDetail .sapMBtnEmphasized *,
+.claimsSplitApp:not(.loginMode) .sapMSplitContainerDetail .sapMBtnAccept * {
+    color: #FFFFFF !important;
+    text-shadow: none !important;
+}
+
+/* Secondary button: add class="secondaryButton" to Clear */
+.claimsSplitApp .sapMSplitContainerDetail .secondaryButton .sapMBtnInner {
+    background-color: #FFFFFF !important;
+    border: 1px solid #123B5D !important;
+}
+
+.claimsSplitApp .sapMSplitContainerDetail .secondaryButton .sapMBtnInner * {
+    color: #123B5D !important;
+    text-shadow: none !important;
+}
+
+/* All Claims heading: add class="pageHeading" to its container */
+.pageHeading {
+    padding: 16px 16px 8px;
+}
+
+
+/* =========================================
+   QUERY CLAIM AND CERTIFICATE SEARCH
+========================================= */
+
+.searchContent {
+    width: 100%;
+    max-width: 48rem;
+    margin: 0 auto;
+    padding: 1.5rem 1rem;
+    box-sizing: border-box;
+}
+
+.searchCard {
+    background-color: #FFFFFF;
+    border: 1px solid #D5E2EF;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(18, 59, 93, 0.10);
+}
+
+.searchCard .sapMPanelHdr {
+    border-bottom: 1px solid #D5E2EF;
+}
+
+.searchCard .sapMPanelContent {
+    padding: 1.25rem 1.5rem 1.5rem;
+    background-color: #FFFFFF;
+}
+
+/* =========================================
+   HEADER ROLE BADGE
+========================================= */
+
+.appHeaderUser {
+    color: #DCEAF7 !important;
+    font-size: 0.85rem !important;
+    margin-right: 0.75rem;
+}
+
+.appHeaderRole .sapMObjectStatusText {
+    color: #FFFFFF !important;
+    font-weight: 600 !important;
+}
+
+/* =========================================
+   LOGIN DEMO ACCOUNTS
+========================================= */
+
+.loginWrapper {
+    max-width: 58rem;
+}
+
+.demoAccountsPanel {
+    background-color: #FFFFFF;
+    border: 1px solid #D5E2EF;
+    border-radius: 14px;
+    padding: 1.5rem;
+    box-shadow: 0 8px 26px rgba(10, 40, 70, 0.14);
+    box-sizing: border-box;
+}
+
+.demoAccountItem {
+    border-top: 1px solid #E6EEF6;
+}
+
+.demoAccountInfo {
+    max-width: 19rem;
+}
+
+.demoAccountRole .sapMObjectStatusText {
+    font-weight: 600 !important;
+    font-size: 0.85rem !important;
+}
+
+.demoAccountEmail,
+.demoAccountPassword {
+    color: #4A5D74 !important;
+    font-size: 0.8rem !important;
+}
+
+.demoAccountButton {
+    margin-left: 0.5rem;
+}
+
+.loginHint {
+    color: #E2EEF9 !important;
+    font-size: 0.8rem !important;
+    text-align: center;
+}
+
+/* =========================================
+   MY CLAIMS & CLAIM TRACKER
+========================================= */
+
+.myClaimsPage .sapMPageBgStandard,
+.claimTrackerPage .sapMPageBgStandard,
+.policyHomePage .sapMPageBgStandard {
+    background-color: #F3F7FB !important;
+}
+
+.claimTrackerPanel,
+.claimDetailSubPanel,
+.statusUpdatePanel {
+    background-color: #FFFFFF;
+    border: 1px solid #D5E2EF;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(18, 59, 93, 0.08);
+}
+
+.claimDetailSubPanel .sapMPanelHdr,
+.claimTrackerPanel .sapMPanelHdr,
+.statusUpdatePanel .sapMPanelHdr {
+    background-color: #EAF2FA;
+    border-bottom: 1px solid #D5E2EF;
+}
+
+.claimDetailSubPanel .sapMPanelContent,
+.statusUpdatePanel .sapMPanelContent {
+    padding: 0.5rem;
+    background-color: #FFFFFF;
+}
+
+.claimSummaryBox {
+    padding: 1rem;
+}
+
+.claimSummaryAmount {
+    font-size: 1.4rem !important;
+    font-weight: 700 !important;
+    color: #123B5D !important;
+}
+
+.claimSummaryApproved {
+    font-size: 0.8rem !important;
+    color: #4A5D74 !important;
+}
+
+.claimStatusDescription {
+    color: #4A5D74 !important;
+    font-style: italic;
+}
+
+.claimRemarks {
+    padding: 0.75rem 1rem;
+    background-color: #F2F7FC;
+    border-left: 3px solid #168CF0;
+    border-radius: 4px;
+}
+
+.claimItemsTable .sapMListTblHeader {
+    background-color: #F7FAFD;
+}
+
+/* Vertical status timeline */
+
+.claimTimelineRow {
+    position: relative;
+    min-height: 4.5rem;
+}
+
+.claimTimelineRail {
+    position: relative;
+    padding-top: 0.25rem;
+}
+
+.claimTimelineRail::after {
+    content: "";
+    position: absolute;
+    top: 2.2rem;
+    bottom: -0.4rem;
+    left: 50%;
+    width: 2px;
+    margin-left: -1px;
+    background-color: #C8DAEC;
+}
+
+.claimTimelineRow:last-child .claimTimelineRail::after {
+    display: none;
+}
+
+.claimTimelineIcon {
+    color: #168CF0 !important;
+    background-color: #EAF3FC;
+    border: 2px solid #168CF0;
+    border-radius: 50%;
+    width: 2rem;
+    height: 2rem;
+    padding: 0.35rem;
+    box-sizing: border-box;
+    z-index: 1;
+}
+
+.claimTimelineContent {
+    padding: 0 0.5rem 1rem 0.5rem;
+    border-bottom: 1px dashed #DCE7F2;
+}
+
+.claimTimelineRow:last-child .claimTimelineContent {
+    border-bottom: none;
+}
+
+.claimTimelineStatus .sapMObjectStatusText {
+    font-weight: 700 !important;
+    font-size: 0.9rem !important;
+}
+
+.claimTimelineTime {
+    color: #6B7E93 !important;
+    font-size: 0.8rem !important;
+}
+
+.claimTimelineRemarks {
+    color: #243B5A !important;
+    font-size: 0.85rem !important;
+}
+
+.claimTimelineActor {
+    color: #7B8CA0 !important;
+    font-size: 0.78rem !important;
+}
+
+.claimTrackerCurrentStatus .sapMObjectStatusText {
+    font-size: 1.1rem !important;
+    font-weight: 700 !important;
+}
+
+.claimCurrentStateLabel {
+    font-weight: 600;
+}
+
+/* =========================================
+   CREATE CLAIM IMPROVEMENTS & CONFIRMATION
+========================================= */
+
+.claimTotalText {
+    font-weight: 700;
+    color: #123B5D;
+    margin-right: 1rem;
+}
+
+.claimFormHint {
+    color: #6B7E93 !important;
+    font-size: 0.8rem !important;
+}
+
+.claimConfirmAmount {
+    font-size: 1.15rem !important;
+    font-weight: 700 !important;
+    color: #123B5D !important;
+}
+
+.submitConfirmDialog .sapMDialogSecHeader {
+    background-color: #FFF7E6;
+}
+
+.coverageChip {
+    margin-right: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+/* =========================================
+   DASHBOARD BARS
+========================================= */
+
+.barChartRow {
+    margin-bottom: 0.75rem;
+}
+
+.barChartRow .sapMText {
+    font-size: 0.82rem !important;
+}
+
+.barChartRow .sapMPI {
+    margin-top: 0.25rem;
+    height: 1rem;
+}

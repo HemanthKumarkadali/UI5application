@@ -1,0 +1,43 @@
+<mvc:View controllerName="com.insurance.claimsClaimsManagement.controller.serviceProvider.CertificateSearch" xmlns:mvc="sap.ui.core.mvc"
+	xmlns="sap.m" displayBlock="true" xmlns:core="sap.ui.core">
+	<Page title="Certificate Search" showNavButton="false" class="certificateSearchPage">
+		<content>
+			<VBox class="searchContent">
+				<Title text="Search Insurance Certificate" level="H2" class="sapUiTinyMarginBottom"/>
+				<Text text="Enter a certificate number or policy number to find certificate details." class="sapUiSmallMarginBottom"/>
+				<Panel headerText="Certificate Search" class="searchCard sapUiSmallMarginBottom">
+					<content>
+						<VBox>
+							<Label text="Search By" required="true"/>
+							<Select id="searchType" width="100%" selectedKey="certificate">
+								<items>
+									<core:Item key="certificate" text="Certificate Number"/>
+									<core:Item key="policy" text="Policy Number"/>
+								</items>
+							</Select>
+							<Label text="Enter Number" required="true" class="sapUiSmallMarginTop"/>
+							<Input id="certificateInput" placeholder="e.g. CERT2024001 or POL2024001" width="100%" submit="onSearchCertificate"/>
+							<Button text="Search" icon="sap-icon://search" type="Emphasized" press="onSearchCertificate" class="sapUiSmallMarginTop"/>
+						</VBox>
+					</content>
+				</Panel>
+				<Panel headerText="Certificate Details" visible="{certificate>/showResult}" class="searchCard">
+					<content>
+						<VBox>
+							<ObjectIdentifier title="{certificate>/certificateNo}" text="Certificate Number"/>
+							<Label text="Policy Number" class="sapUiSmallMarginTop"/>
+							<Text text="{certificate>/policyNo}"/>
+							<Label text="Policy Holder" class="sapUiSmallMarginTop"/>
+							<Text text="{certificate>/holder}"/>
+							<Label text="Covered Benefits" class="sapUiSmallMarginTop"/>
+							<Text text="{certificate>/coverage}"/>
+							<Label text="Certificate Status" class="sapUiSmallMarginTop"/>
+							<ObjectStatus text="{certificate>/status}"
+								state="{path: 'certificate>/status', formatter: '.formatStatusState'}"/>
+						</VBox>
+					</content>
+				</Panel>
+			</VBox>
+		</content>
+	</Page>
+</mvc:View>

@@ -1,0 +1,117 @@
+{
+    "_version": "1.7.0",
+    "sap.app": {
+        "id": "com.insurance.claimsClaimsManagement",
+        "type": "application",
+        "i18n": "i18n/i18n.properties",
+        "applicationVersion": {
+            "version": "1.1.0"
+        },
+        "title": "{{appTitle}}",
+        "description": "{{appDescription}}",
+        "sourceTemplate": {
+            "id": "ui5template.basicSAPUI5ApplicationProject",
+            "version": "1.40.12"
+        }
+    },
+
+    "sap.ui": {
+        "technology": "UI5",
+        "icons": {
+            "icon": "",
+            "favIcon": "",
+            "phone": "",
+            "phone@2": "",
+            "tablet": "",
+            "tablet@2": ""
+        },
+        "deviceTypes": {
+            "desktop": true,
+            "tablet": true,
+            "phone": true
+        },
+        "supportedThemes": [
+            "sap_hcb",
+            "sap_belize"
+        ]
+    },
+
+    "sap.ui5": {
+        "rootView": {
+            "viewName": "com.insurance.claimsClaimsManagement.view.App",
+            "type": "XML",
+            "id": "App",
+            "async": true
+        },
+
+        "dependencies": {
+            "minUI5Version": "1.90.0",
+            "libs": {
+                "sap.ui.core": {},
+                "sap.m": {},
+                "sap.ui.layout": {}
+            }
+        },
+
+        "contentDensities": {
+            "compact": true,
+            "cozy": true
+        },
+        "models": {
+            "i18n": {
+                "type": "sap.ui.model.resource.ResourceModel",
+                "settings": {
+                    "bundleName": "com.insurance.claimsClaimsManagement.i18n.i18n"
+                }
+            }
+        },
+
+        "routing": {
+            "config": {
+                "routerClass": "sap.m.routing.Router",
+                "viewType": "XML",
+                "viewPath": "com.insurance.claimsClaimsManagement.view",
+                "controlId": "mainSplitApp",
+                "controlAggregation": "detailPages",
+                "async": true,
+                "transition": "slide"
+            },
+            "routes": [
+                { "pattern": "", "name": "Default", "target": "Login" },
+                { "pattern": "home", "name": "Home", "target": "Home" },
+                { "pattern": "policy-home", "name": "PolicyHome", "target": "PolicyHome" },
+                { "pattern": "dashboard", "name": "Dashboard", "target": "Dashboard" },
+                { "pattern": "all-claims", "name": "AllClaims", "target": "AllClaims" },
+                { "pattern": "claim-details/{claimId}", "name": "ClaimDetails", "target": "ClaimDetails" },
+                { "pattern": "claim-tracker/{claimId}", "name": "ClaimTracker", "target": "ClaimTracker" },
+                { "pattern": "create-claim", "name": "CreateClaim", "target": "CreateClaim" },
+                { "pattern": "my-claims", "name": "MyClaims", "target": "MyClaims" },
+                { "pattern": "query-claim", "name": "QueryClaim", "target": "QueryClaim" },
+                { "pattern": "certificate-search", "name": "CertificateSearch", "target": "CertificateSearch" },
+                { "pattern": "contact-us", "name": "ContactUs", "target": "ContactUs" }
+            ],
+            "targets": {
+                "Login": { "viewName": "Login" },
+                "Home": { "viewName": "serviceProvider.Home" },
+                "PolicyHome": { "viewName": "policyHolder.Home" },
+                "Dashboard": { "viewName": "insuranceCompany.Dashboard" },
+                "AllClaims": { "viewName": "insuranceCompany.AllClaims" },
+                "ClaimDetails": { "viewName": "shared.ClaimTracker" },
+                "ClaimTracker": { "viewName": "shared.ClaimTracker" },
+                "CreateClaim": { "viewName": "shared.CreateClaim" },
+                "MyClaims": { "viewName": "shared.MyClaims" },
+                "QueryClaim": { "viewName": "serviceProvider.QueryClaim" },
+                "CertificateSearch": { "viewName": "serviceProvider.CertificateSearch" },
+                "ContactUs": { "viewName": "serviceProvider.ContactUs" }
+            }
+        },
+
+        "resources": {
+            "css": [
+                {
+                    "uri": "css/style.css"
+                }
+            ]
+        }
+    }
+}

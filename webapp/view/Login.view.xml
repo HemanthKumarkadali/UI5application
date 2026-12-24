@@ -1,0 +1,67 @@
+<mvc:View controllerName="com.insurance.claimsClaimsManagement.controller.Login"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    displayBlock="true">
+    <Page showHeader="false" class="loginBackground">
+        <content>
+            <VBox width="100%" height="100%" justifyContent="Center" alignItems="Center"
+                class="sapUiResponsiveContentPadding">
+                <HBox width="100%" justifyContent="Center" alignItems="Center" wrap="Wrap"
+                    class="loginWrapper">
+
+                    <!-- SIGN IN CARD -->
+                    <VBox width="24rem" class="loginPanel" alignItems="Center" justifyContent="Center">
+                        <Image src="https://upload.wikimedia.org/wikipedia/commons/5/59/SAP_2011_logo.svg"
+                            width="4rem" height="4rem" decorative="true" class="sapUiMediumMarginBottom"/>
+                        <Title text="INSURANCE CLAIMS MANAGEMENT" level="H2" textAlign="Center"/>
+                        <Text text="Sign in to continue" class="sapUiSmallMarginBottom"/>
+                        <VBox width="100%" class="sapUiSmallMarginTop">
+                            <Label text="Email Address" required="true"/>
+                            <Input id="emailInput" type="Email" placeholder="Enter your email" width="100%"
+                                valueState="None" liveChange="onLoginFieldChange"/>
+                        </VBox>
+                        <VBox width="100%" class="sapUiSmallMarginTop">
+                            <Label text="Password" required="true"/>
+                            <Input id="passwordInput" type="Password" placeholder="Enter your password"
+                                width="100%" valueState="None" submit="onLogin" liveChange="onLoginFieldChange"/>
+                        </VBox>
+                        <Button text="LOGIN" type="Emphasized" width="100%" press="onLogin"
+                            class="loginButton sapUiMediumMarginTop"/>
+                        <Text text="Use a demo account on the right to explore each role."
+                            class="sapUiSmallMarginTop loginHint"/>
+                    </VBox>
+
+                    <!-- DEMO ACCOUNTS CARD -->
+                    <VBox width="26rem" class="demoAccountsPanel sapUiMediumMarginBegin">
+                        <HBox alignItems="Center" justifyContent="SpaceBetween" class="sapUiSmallMarginBottom">
+                            <VBox>
+                                <Title text="Demo Accounts" level="H3"/>
+                                <Text text="Role-based access with pre-loaded mock claims"/>
+                            </VBox>
+                            <Button text="Reset Data" icon="sap-icon://refresh" type="Transparent"
+                                press="onResetDemo" tooltip="Restore original mock data"/>
+                        </HBox>
+                        <VBox items="{login>/accounts}" templateShareable="false">
+                            <items>
+                                <VBox class="demoAccountItem">
+                                    <HBox width="100%" alignItems="Center" justifyContent="SpaceBetween"
+                                        class="sapUiSmallMargin">
+                                        <VBox class="demoAccountInfo">
+                                            <ObjectStatus text="{login>label}" state="Information"
+                                                class="demoAccountRole"/>
+                                            <Text text="{login>email}" class="demoAccountEmail"/>
+                                            <Text text="Password: {login>password}" class="demoAccountPassword"/>
+                                        </VBox>
+                                        <Button text="Sign In" type="Accept" press="onDemoLogin"
+                                            class="demoAccountButton"/>
+                                    </HBox>
+                                </VBox>
+                            </items>
+                        </VBox>
+                    </VBox>
+
+                </HBox>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>
