@@ -1,0 +1,43 @@
+<mvc:View controllerName="com.insurance.claimsClaimsManagement.controller.App" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" displayBlock="true">
+	<VBox width="100%" height="100%">
+		<!-- HEADER -->
+		<Toolbar class="appHeader" visible="{app>/isAuthenticated}">
+			<Button icon="sap-icon://menu" type="Transparent" press="onToggleMenu" tooltip="Toggle Navigation"
+				class="menuToggleButton sapUiSmallMarginBegin"/>
+			<Image src="https://upload.wikimedia.org/wikipedia/commons/5/59/SAP_2011_logo.svg" width="2rem" height="2rem" decorative="true"/>
+			<Title text="INSURANCE CLAIMS MANAGEMENT" level="H4"/>
+			<ToolbarSpacer/>
+			<Text text="{app>/displayName}" class="appHeaderUser"/>
+			<ObjectStatus text="{app>/roleLabel}" class="appHeaderRole" inverted="true" state="Information"/>
+			<Button icon="sap-icon://customer" type="Transparent" press="onProfile" tooltip="User Profile"/>
+			<Button icon="sap-icon://log" type="Transparent" press="onLogout" tooltip="Logout"/>
+		</Toolbar>
+
+		<!-- SIDE NAVIGATION + MAIN CONTENT -->
+		<SplitApp id="mainSplitApp" class="claimsSplitApp" width="100%" height="100%">
+			<masterPages>
+				<Page id="sidebarPage" showHeader="false" class="sideNavPage">
+					<content>
+						<List id="sideNavigation" class="sideNavList" mode="None">
+							<StandardListItem title="Home" icon="sap-icon://home" type="Active" press="onNavHome" visible="{app>/showHome}"/>
+							<StandardListItem title="My Policy" icon="sap-icon://credit-card" type="Active" press="onNavPolicyHome"
+								visible="{app>/showPolicyHome}"/>
+							<StandardListItem title="Dashboard" icon="sap-icon://business-objects-experience" type="Active" press="onNavDashboard"
+								visible="{app>/showDashboard}"/>
+							<StandardListItem title="All Claims" icon="sap-icon://documents" type="Active" press="onNavAllClaims" visible="{app>/showAllClaims}"/>
+							<StandardListItem title="My Claims" icon="sap-icon://list" type="Active" press="onNavMyClaims"
+								visible="{app>/showMyClaims}"/>
+							<StandardListItem title="Create Claim" icon="sap-icon://add-document" type="Active" press="onNavCreateClaim"
+								visible="{app>/showCreateClaim}"/>
+							<StandardListItem title="Query Claim" icon="sap-icon://search" type="Active" press="onNavQueryClaim" visible="{app>/showQueryClaim}"/>
+							<StandardListItem title="Certificate Search" icon="sap-icon://certificates" type="Active" press="onNavCertificateSearch"
+								visible="{app>/showCertificateSearch}"/>
+							<StandardListItem title="Contact Us" icon="sap-icon://email" type="Active" press="onNavContactUs" visible="{app>/showContactUs}"/>
+						</List>
+					</content>
+				</Page>
+			</masterPages>
+			<detailPages></detailPages>
+		</SplitApp>
+	</VBox>
+</mvc:View>

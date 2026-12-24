@@ -1,0 +1,25 @@
+
+<mvc:View
+    controllerName="com.insurance.claimsClaimsManagement.controller.serviceProvider.ContactUs"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+    <Page title="Contact Us">
+        <content>
+            <VBox
+                class="sapUiMediumMargin"
+                alignItems="Center">
+
+                <Title text="Contact Us" level="H2"/>
+
+                <Text text="We are here to help you."/>
+
+                <Text text="Email: support@insurance.com"/>
+
+                <Text text="Phone: +91 9876543210"/>
+
+            </VBox>
+        </content>
+    </Page>
+
+</mvc:View>

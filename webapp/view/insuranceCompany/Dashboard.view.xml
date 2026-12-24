@@ -1,0 +1,151 @@
+<mvc:View
+    controllerName="com.insurance.claimsClaimsManagement.controller.insuranceCompany.Dashboard"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:l="sap.ui.layout"
+    displayBlock="true">
+
+    <Page id="dashboardPage" title="Dashboard" class="dashboardPage" enableScrolling="true">
+        <content>
+            <VBox class="dashboardContainer" width="100%">
+
+                <!-- DASHBOARD HEADING -->
+                <VBox class="dashboardHeading">
+                    <Title text="Claims Overview" level="H2"/>
+                    <Text text="Live view of claims registered in the application"/>
+                </VBox>
+
+                <!-- KPI CARDS -->
+                <HBox class="kpiContainer" width="100%" wrap="Wrap" justifyContent="SpaceBetween"
+                    items="{dashboard>/kpis}" templateShareable="false">
+                    <items>
+                        <VBox class="kpiCard">
+                            <Text text="{dashboard>title}" class="kpiTitle"/>
+                            <Text text="{dashboard>description}" class="kpiDescription"/>
+                            <HBox class="kpiValueContainer">
+                                <core:Icon src="{dashboard>icon}" class="kpiIcon"/>
+                                <ObjectNumber number="{dashboard>value}" state="{dashboard>state}"/>
+                            </HBox>
+                        </VBox>
+                    </items>
+                </HBox>
+
+                <!-- ANALYTICS HEADING -->
+                <Title text="Claims Analytics" level="H3" class="analyticsHeading"/>
+
+                <l:Grid width="100%" defaultSpan="XL6 L6 M12 S12" hSpacing="1" vSpacing="1">
+
+                    <!-- CLAIMS BY STATUS -->
+                    <Panel headerText="Claims by Status" class="chartPanel" width="100%">
+                        <content>
+                            <VBox class="sapUiSmallMargin" items="{dashboard>/statusData}" templateShareable="false">
+                                <items>
+                                    <VBox class="barChartRow">
+                                        <HBox justifyContent="SpaceBetween" alignItems="Center">
+                                            <Text text="{dashboard>Status}"/>
+                                            <Text text="{dashboard>Count} claims ({dashboard>Percentage}%)"/>
+                                        </HBox>
+                                        <ProgressIndicator percentValue="{dashboard>Percentage}"
+                                            displayValue="{dashboard>Percentage}%"
+                                            state="{dashboard>State}"
+                                            showValue="false" width="100%"/>
+                                    </VBox>
+                                </items>
+                            </VBox>
+                        </content>
+                    </Panel>
+
+                    <!-- MONTHLY CLAIMS ANALYSIS -->
+                    <Panel headerText="Monthly Claims Analysis" class="chartPanel" width="100%">
+                        <content>
+                            <VBox class="sapUiSmallMargin" items="{dashboard>/monthlyData}" templateShareable="false">
+                                <items>
+                                    <VBox class="barChartRow">
+                                        <HBox justifyContent="SpaceBetween" alignItems="Center">
+                                            <Text text="{dashboard>Month}"/>
+                                            <Text text="{dashboard>Claims} claims"/>
+                                        </HBox>
+                                        <ProgressIndicator percentValue="{dashboard>Percent}"
+                                            displayValue="{dashboard>Percent}%"
+                                            showValue="false" width="100%"/>
+                                    </VBox>
+                                </items>
+                            </VBox>
+                        </content>
+                    </Panel>
+
+                </l:Grid>
+
+                <!-- YEARLY CLAIMS GROWTH -->
+                <Panel headerText="Yearly Claims Growth" class="yearlyChartPanel" width="100%">
+                    <content>
+                        <VBox width="100%" class="sapUiSmallMargin">
+                            <HBox width="100%" justifyContent="End" alignItems="Center"
+                                class="yearFilterContainer">
+                                <Label text="Select Year:" class="yearFilterLabel"/>
+                                <Select id="yearFilter" selectedKey="2026" width="150px"
+                                    change="onYearFilterChange">
+                                    <core:Item key="2024" text="2024"/>
+                                    <core:Item key="2025" text="2025"/>
+                                    <core:Item key="2026" text="2026"/>
+                                </Select>
+                            </HBox>
+                            <VBox items="{dashboard>/filteredYearlyData}" templateShareable="false">
+                                <items>
+                                    <VBox class="barChartRow">
+                                        <HBox justifyContent="SpaceBetween" alignItems="Center">
+                                            <Text text="{dashboard>Month}"/>
+                                            <Text text="{dashboard>Claims} claims"/>
+                                        </HBox>
+                                        <ProgressIndicator percentValue="{dashboard>Percent}"
+                                            displayValue="{dashboard>Percent}%"
+                                            showValue="false" width="100%"/>
+                                    </VBox>
+                                </items>
+                            </VBox>
+                        </VBox>
+                    </content>
+                </Panel>
+
+                <!-- RECENT CLAIMS -->
+                <Panel headerText="Recent Claims" class="yearlyChartPanel sapUiMediumMarginTop" width="100%">
+                    <headerToolbar>
+                        <Toolbar height="3rem">
+                            <Title text="Recently Submitted Claims" level="H3"/>
+                            <ToolbarSpacer/>
+                            <Button text="View All Claims" type="Transparent" icon="sap-icon://arrow-right"
+                                press="onNavAllClaims"/>
+                        </Toolbar>
+                    </headerToolbar>
+                    <content>
+                        <Table items="{dashboard>/recentClaims}" mode="None" noDataText="No claims">
+                            <columns>
+                                <Column width="14%"><Text text="Claim ID"/></Column>
+                                <Column width="22%"><Text text="Policy Holder"/></Column>
+                                <Column width="20%"><Text text="Service Provider"/></Column>
+                                <Column width="16%"><Text text="Claim Date"/></Column>
+                                <Column width="14%" hAlign="End"><Text text="Amount (₹)"/></Column>
+                                <Column width="14%" hAlign="Center"><Text text="Status"/></Column>
+                            </columns>
+                            <items>
+                                <ColumnListItem type="Active" press="onTrackClaim">
+                                    <cells>
+                                        <ObjectIdentifier title="{dashboard>claimId}"/>
+                                        <Text text="{dashboard>firstName} {dashboard>lastName}"/>
+                                        <Text text="{dashboard>providerName}"/>
+                                        <Text text="{path: 'dashboard>claimDate', formatter: '.formatDate'}"/>
+                                        <Text text="{path: 'dashboard>totalAmount', formatter: '.formatCurrency'}"/>
+                                        <ObjectStatus text="{dashboard>status}"
+                                            state="{path: 'dashboard>status', formatter: '.formatStatusState'}"/>
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+                    </content>
+                </Panel>
+
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

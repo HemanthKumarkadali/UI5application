@@ -1,0 +1,82 @@
+<mvc:View controllerName="com.insurance.claimsClaimsManagement.controller.policyHolder.Home"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns="sap.m"
+	xmlns:layout="sap.ui.layout"
+	displayBlock="true">
+	<Page title="My Policy" class="policyHomePage" enableScrolling="true">
+		<content>
+			<VBox width="95%" class="sapUiMediumMargin" alignItems="Stretch">
+
+				<VBox class="sapUiSmallMarginBottom">
+					<Title text="Welcome, {policy>/firstName} {policy>/lastName}" level="H2"/>
+					<Text text="Your active insurance cover and quick claim actions."/>
+				</VBox>
+
+				<Panel headerText="Policy Summary" class="claimDetailSubPanel sapUiSmallMarginBottom">
+					<content>
+						<VBox class="sapUiMediumMargin" width="100%">
+							<HBox alignItems="Center" justifyContent="SpaceBetween" wrap="Wrap"
+								class="sapUiSmallMarginBottom">
+								<ObjectIdentifier title="{policy>/policyNumber}"
+									text="Policy Number"/>
+								<ObjectStatus text="{policy>/status}"
+									state="{path: 'policy>/status', formatter: '.formatPolicyState'}"/>
+							</HBox>
+							<layout:Grid defaultSpan="L4 M6 S12" hSpacing="1" vSpacing="1" width="100%">
+								<VBox>
+									<Label text="Policy Holder"/>
+									<Text text="{policy>/firstName} {policy>/lastName}"/>
+								</VBox>
+								<VBox>
+									<Label text="Gender / Date of Birth"/>
+									<Text text="{policy>/gender} · {path: 'policy>/dob', formatter: '.formatDate'}"/>
+								</VBox>
+								<VBox>
+									<Label text="Sum Insured"/>
+									<Text text="₹ {path: 'policy>/sumInsured', formatter: '.formatCurrency'}"/>
+								</VBox>
+								<VBox>
+									<Label text="Policy Validity"/>
+									<Text text="{path: 'policy>/validFrom', formatter: '.formatDate'} to {path: 'policy>/validUntil', formatter: '.formatDate'}"/>
+								</VBox>
+								<VBox>
+									<Label text="Claimed To Date (Active Claims)"/>
+									<Text text="₹ {path: 'policy>/claimedAmount', formatter: '.formatCurrency'}"/>
+								</VBox>
+								<VBox>
+									<Label text="Claims Registered"/>
+									<Text text="{policy>/claimCount}"/>
+								</VBox>
+							</layout:Grid>
+
+							<Label text="Covered Benefits (Claim Types Allowed)" class="sapUiMediumMarginTop"/>
+							<HBox items="{policy>/coverageTypes}" templateShareable="false"
+								class="sapUiSmallMarginTop">
+								<items>
+									<ObjectStatus text="{policy>name}"
+										state="Success" icon="sap-icon://accept"
+										class="coverageChip"/>
+								</items>
+							</HBox>
+						</VBox>
+					</content>
+				</Panel>
+
+				<Panel headerText="Quick Actions" class="claimDetailSubPanel">
+					<content>
+						<VBox class="sapUiMediumMargin">
+							<Text text="You can only submit claims against your own policy and its covered benefits. Your personal and policy details are pre-filled and locked in the claim form."/>
+							<HBox class="sapUiMediumMarginTop" wrap="Wrap">
+								<Button text="Submit New Claim" icon="sap-icon://add-document"
+									type="Emphasized" press="onCreateClaim" class="sapUiSmallMarginEnd"/>
+								<Button text="Track My Claims" icon="sap-icon://tracking"
+									press="onTrackClaims"/>
+							</HBox>
+						</VBox>
+					</content>
+				</Panel>
+
+			</VBox>
+		</content>
+	</Page>
+</mvc:View>

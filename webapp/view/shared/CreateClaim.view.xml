@@ -1,0 +1,318 @@
+<mvc:View
+    controllerName="com.insurance.claimsClaimsManagement.controller.shared.CreateClaim"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:layout="sap.ui.layout">
+
+    <Page title="Create New Claim" enableScrolling="true" class="createClaimPage">
+
+        <content>
+            <VBox width="95%" alignItems="Stretch" class="sapUiMediumPadding">
+
+                <MessageStrip text="{form>/roleHint}" type="Information" showIcon="true"
+                    class="sapUiSmallMarginBottom"/>
+                <MessageStrip text="{form>/coverageHint}" type="Information" showIcon="true"
+                    class="sapUiSmallMarginBottom" visible="{form>/hasCoverageHint}"/>
+
+                <!-- CLAIM HEADER DETAILS -->
+                <Panel headerText="Claim Header Details" width="100%" class="sapUiNoContentPadding">
+                    <content>
+                        <layout:Grid defaultSpan="L4 M4 S12" hSpacing="1" vSpacing="1" width="100%">
+
+                            <VBox width="100%">
+                                <Label text="Policy Number" required="true"/>
+                                <ComboBox id="policy" width="100%" value="{form>/policy}"
+                                    valueState="{form>/policyState}"
+                                    editable="{form>/canEditPolicy}"
+                                    placeholder="Select or enter policy number"
+                                    showSuggestion="true"
+                                    suggestionItems="{form>/policies}"
+                                    liveChange="onFieldChange"
+                                    change="onFieldChange">
+                                    <suggestionItems>
+                                        <core:Item key="{form>policyNumber}"
+                                            text="{form>policyNumber} - {form>firstName} {form>lastName} ({form>status})"/>
+                                    </suggestionItems>
+                                </ComboBox>
+                            </VBox>
+
+                            <VBox width="100%">
+                                <Label text="First Name" required="true"/>
+                                <Input id="firstName" width="100%" value="{form>/firstName}"
+                                    valueState="{form>/firstNameState}"
+                                    editable="{form>/canEditHolder}"
+                                    placeholder="Enter first name"
+                                    liveChange="onFieldChange"/>
+                            </VBox>
+
+                            <VBox width="100%">
+                                <Label text="Last Name" required="true"/>
+                                <Input id="lastName" width="100%" value="{form>/lastName}"
+                                    valueState="{form>/lastNameState}"
+                                    editable="{form>/canEditHolder}"
+                                    placeholder="Enter last name"
+                                    liveChange="onFieldChange"/>
+                            </VBox>
+
+                            <VBox width="100%">
+                                <Label text="Claim Date" required="true"/>
+                                <DatePicker id="claimDate" width="100%" value="{form>/claimDate}"
+                                    valueState="{form>/claimDateState}"
+                                    displayFormat="dd-MM-yyyy" valueFormat="yyyy-MM-dd"
+                                    placeholder="Select claim date"
+                                    change="onFieldChange"/>
+                            </VBox>
+
+                            <VBox width="100%">
+                                <Label text="Gender" required="true"/>
+                                <Select id="gender" width="100%" selectedKey="{form>/gender}"
+                                    valueState="{form>/genderState}"
+                                    enabled="{form>/canEditHolder}"
+                                    change="onFieldChange">
+                                    <items>
+                                        <core:Item key="PLACEHOLDER" text="Select Gender" enabled="false"/>
+                                        <core:Item key="Male" text="Male"/>
+                                        <core:Item key="Female" text="Female"/>
+                                        <core:Item key="Other" text="Other"/>
+                                    </items>
+                                </Select>
+                            </VBox>
+
+                            <VBox width="100%">
+                                <Label text="Date of Birth" required="true"/>
+                                <DatePicker id="dob" width="100%" value="{form>/dob}"
+                                    valueState="{form>/dobState}"
+                                    displayFormat="dd-MM-yyyy" valueFormat="yyyy-MM-dd"
+                                    placeholder="Select date of birth"
+                                    change="onFieldChange"/>
+                            </VBox>
+
+                            <VBox width="100%">
+                                <Label text="Claim Type" required="true"/>
+                                <Select id="claimType" width="100%" selectedKey="{form>/claimType}"
+                                    valueState="{form>/claimTypeState}"
+                                    items="{form>/claimTypeOptions}"
+                                    change="onFieldChange">
+                                    <items>
+                                        <core:Item key="{form>key}" text="{form>text}" enabled="{form>enabled}"/>
+                                    </items>
+                                </Select>
+                            </VBox>
+
+                            <VBox width="100%">
+                                <Label text="Incident Date" required="true"/>
+                                <DatePicker id="incidentDate" width="100%" value="{form>/incidentDate}"
+                                    valueState="{form>/incidentDateState}"
+                                    displayFormat="dd-MM-yyyy" valueFormat="yyyy-MM-dd"
+                                    placeholder="Select incident date"
+                                    change="onFieldChange"/>
+                            </VBox>
+
+                        </layout:Grid>
+                    </content>
+                </Panel>
+
+                <!-- SERVICE PROVIDER DETAILS -->
+                <Panel headerText="Service Provider Details" width="100%"
+                    class="sapUiMediumMarginTop sapUiNoContentPadding">
+                    <content>
+                        <layout:Grid defaultSpan="L4 M4 S12" hSpacing="1" vSpacing="1" width="100%">
+
+                            <VBox width="100%">
+                                <Label text="Service Provider ID" required="true"/>
+                                <ComboBox id="providerId" width="100%" value="{form>/providerId}"
+                                    valueState="{form>/providerIdState}"
+                                    placeholder="Select or enter provider ID"
+                                    showSuggestion="true"
+                                    suggestionItems="{form>/providers}"
+                                    liveChange="onFieldChange"
+                                    suggestionItemSelected="onProviderSuggestion">
+                                    <suggestionItems>
+                                        <core:Item key="{form>providerId}"
+                                            text="{form>providerId} - {form>name} ({form>providerType})"/>
+                                    </suggestionItems>
+                                </ComboBox>
+                            </VBox>
+
+                            <VBox width="100%">
+                                <Label text="Service Provider Name" required="true"/>
+                                <Input id="providerName" width="100%" value="{form>/providerName}"
+                                    valueState="{form>/providerNameState}"
+                                    placeholder="Enter provider name"
+                                    liveChange="onFieldChange"/>
+                            </VBox>
+
+                            <VBox width="100%">
+                                <Label text="Provider Type" required="true"/>
+                                <Select id="providerType" width="100%" selectedKey="{form>/providerType}"
+                                    valueState="{form>/providerTypeState}"
+                                    change="onFieldChange">
+                                    <items>
+                                        <core:Item key="PLACEHOLDER" text="Select Provider Type" enabled="false"/>
+                                        <core:Item key="Hospital" text="Hospital"/>
+                                        <core:Item key="Clinic" text="Clinic"/>
+                                        <core:Item key="Diagnostic" text="Diagnostic Centre"/>
+                                        <core:Item key="Pharmacy" text="Pharmacy"/>
+                                    </items>
+                                </Select>
+                            </VBox>
+
+                            <VBox width="100%">
+                                <Label text="Contact Number" required="true"/>
+                                <Input id="providerPhone" width="100%" value="{form>/providerPhone}"
+                                    valueState="{form>/providerPhoneState}"
+                                    type="Tel" maxLength="12"
+                                    placeholder="e.g. 04023456789"
+                                    liveChange="onFieldChange"/>
+                            </VBox>
+
+                            <VBox width="100%">
+                                <Label text="Email Address" required="true"/>
+                                <Input id="providerEmail" width="100%" value="{form>/providerEmail}"
+                                    valueState="{form>/providerEmailState}"
+                                    type="Email"
+                                    placeholder="Enter provider email"
+                                    liveChange="onFieldChange"/>
+                            </VBox>
+
+                        </layout:Grid>
+                    </content>
+                </Panel>
+
+                <!-- CLAIM ITEM DETAILS -->
+                <Panel width="100%" class="sapUiMediumMarginTop">
+                    <headerToolbar>
+                        <Toolbar>
+                            <Title text="Claim Item Details"/>
+                            <ToolbarSpacer/>
+                            <Text text="Total Billed: ₹ {claimItems>/totalAmount}" class="claimTotalText"/>
+                            <Button text="Add Item" icon="sap-icon://add" type="Emphasized"
+                                press="onAddItem"/>
+                        </Toolbar>
+                    </headerToolbar>
+
+                    <content>
+                        <VBox width="100%" class="sapUiMediumPadding">
+
+                            <HBox width="100%" alignItems="Center" justifyContent="SpaceBetween"
+                                class="sapUiSmallMarginBottom">
+                                <VBox width="18%"><Label text="Service / Treatment" required="true"/></VBox>
+                                <VBox width="17%"><Label text="Service Date" required="true"/></VBox>
+                                <VBox width="14%"><Label text="ICD Code" required="true"/></VBox>
+                                <VBox width="17%"><Label text="Benefit Type" required="true"/></VBox>
+                                <VBox width="10%"><Label text="Unit" required="true"/></VBox>
+                                <VBox width="17%"><Label text="Billed Amount (₹)" required="true"/></VBox>
+                                <VBox width="4%"/>
+                            </HBox>
+
+                            <VBox width="100%" items="{path: 'claimItems>/items', templateShareable: false}">
+                                <items>
+                                    <HBox width="100%" alignItems="Center" justifyContent="SpaceBetween"
+                                        class="sapUiSmallMarginBottom">
+                                        <VBox width="18%">
+                                            <Input width="100%" placeholder="e.g. Consultation 101"
+                                                value="{claimItems>service}"
+                                                valueState="{claimItems>serviceState}"
+                                                liveChange="onItemFieldChange"/>
+                                        </VBox>
+                                        <VBox width="17%">
+                                            <DatePicker width="100%"
+                                                displayFormat="dd-MM-yyyy" valueFormat="yyyy-MM-dd"
+                                                value="{claimItems>serviceDate}"
+                                                valueState="{claimItems>serviceDateState}"
+                                                change="onItemFieldChange"/>
+                                        </VBox>
+                                        <VBox width="14%">
+                                            <Input width="100%" placeholder="e.g. K219"
+                                                value="{claimItems>icdCode}"
+                                                valueState="{claimItems>icdCodeState}"
+                                                liveChange="onItemFieldChange"/>
+                                        </VBox>
+                                        <VBox width="17%">
+                                            <Select width="100%"
+                                                selectedKey="{claimItems>benefitType}"
+                                                valueState="{claimItems>benefitTypeState}"
+                                                items="{path: 'claimItems>/benefitTypeOptions', templateShareable: false}"
+                                                change="onItemFieldChange">
+                                                <items>
+                                                    <core:Item key="{claimItems>key}" text="{claimItems>text}"
+                                                        enabled="{claimItems>enabled}"/>
+                                                </items>
+                                            </Select>
+                                        </VBox>
+                                        <VBox width="10%">
+                                            <Input width="100%" placeholder="Unit"
+                                                value="{claimItems>qty}"
+                                                valueState="{claimItems>qtyState}"
+                                                liveChange="onItemFieldChange"/>
+                                        </VBox>
+                                        <VBox width="17%">
+                                            <Input width="100%" placeholder="Amount"
+                                                value="{claimItems>billedAmount}"
+                                                valueState="{claimItems>billedAmountState}"
+                                                liveChange="onItemFieldChange"/>
+                                        </VBox>
+                                        <VBox width="4%" alignItems="Center" justifyContent="Center">
+                                            <Button icon="sap-icon://decline" type="Reject"
+                                                tooltip="Delete this item" press="onDeleteClaimItem"/>
+                                        </VBox>
+                                    </HBox>
+                                </items>
+                            </VBox>
+
+                            <Text text="ICD Code must follow ICD-10 format (e.g. K219, K21.9). Service dates must fall between the incident date and claim date."
+                                class="claimFormHint sapUiSmallMarginTop"/>
+                        </VBox>
+                    </content>
+                </Panel>
+
+                <!-- ACTION BUTTONS -->
+                <HBox width="100%" justifyContent="End" alignItems="Center"
+                    class="sapUiMediumMarginTop sapUiSmallMarginBottom">
+                    <Button text="Clear" icon="sap-icon://clear" type="Transparent"
+                        press="onClear" class="sapUiSmallMarginEnd"/>
+                    <Button text="Submit Claim" type="Accept" icon="sap-icon://save"
+                        press="onSubmit"/>
+                </HBox>
+
+            </VBox>
+        </content>
+    </Page>
+
+    <!-- CONFIRMATION POPUP BEFORE FINAL SUBMISSION -->
+    <Dialog id="submitConfirmDialog" title="Confirm Claim Submission"
+        class="submitConfirmDialog" state="Warning" draggable="false">
+        <content>
+            <VBox width="26rem" class="sapUiMediumMargin">
+                <Text text="Please review your claim before submitting. Once confirmed, the claim is registered with status 'Submitted' and can be tracked immediately."/>
+                <ObjectIdentifier title="{confirm>/policy}" text="{confirm>/holderName}"
+                    class="sapUiSmallMarginTop"/>
+                <layout:Grid defaultSpan="L6 M6 S12" hSpacing="1" vSpacing="1"
+                    class="sapUiSmallMarginTop" width="100%">
+                    <VBox><Label text="Claim Type"/><Text text="{confirm>/claimType}"/></VBox>
+                    <VBox><Label text="Incident Date"/><Text text="{path: 'confirm>/incidentDate', formatter: '.formatDate'}"/></VBox>
+                    <VBox><Label text="Claim Date"/><Text text="{path: 'confirm>/claimDate', formatter: '.formatDate'}"/></VBox>
+                    <VBox><Label text="Service Provider"/><Text text="{confirm>/providerName}"/></VBox>
+                    <VBox><Label text="Line Items"/><Text text="{confirm>/itemCount}"/></VBox>
+                    <VBox>
+                        <Label text="Total Claim Amount"/>
+                        <Text text="₹ {path: 'confirm>/totalAmount', formatter: '.formatCurrency'}"
+                            class="claimConfirmAmount"/>
+                    </VBox>
+                </layout:Grid>
+                <CheckBox id="confirmDeclaration" text="I confirm that all details are accurate and the treatment is covered under this policy."
+                    selected="{confirm>/declarationChecked}" select="onDeclarationChange"
+                    class="sapUiMediumMarginTop"/>
+            </VBox>
+        </content>
+        <beginButton>
+            <Button id="confirmSubmitButton" text="Confirm &amp; Submit" type="Emphasized"
+                press="onConfirmSubmit" enabled="{confirm>/canConfirm}"/>
+        </beginButton>
+        <endButton>
+            <Button text="Edit Claim" press="onCancelSubmit"/>
+        </endButton>
+    </Dialog>
+
+</mvc:View>

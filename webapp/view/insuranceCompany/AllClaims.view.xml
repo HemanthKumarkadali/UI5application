@@ -1,0 +1,71 @@
+<mvc:View controllerName="com.insurance.claimsClaimsManagement.controller.insuranceCompany.AllClaims" xmlns:mvc="sap.ui.core.mvc"
+	xmlns="sap.m" xmlns:core="sap.ui.core" displayBlock="true">
+	<Page showHeader="false" class="allClaimsPage">
+		<content>
+			<VBox class="allClaimsContent" renderType="Bare">
+				<Title text="All Claims" level="H2" titleStyle="H5" class="claimsTitle sapUiSmallMarginBegin sapUiSmallMarginTop"/>
+				<Text text="View and manage all registered insurance claims." class="claimsSubtitle sapUiSmallMarginBegin sapUiTinyMarginTop"/>
+				<!-- SEARCH AND FILTER CARD -->
+				<OverflowToolbar class="claimsFilterCard" design="Transparent" height="4rem">
+					<SearchField id="claimSearch" width="20rem" placeholder="Search Claim ID, Holder, Policy or Provider" liveChange="onSearch" search="onSearch"/>
+					<Select id="statusFilter" width="12rem" change="onStatusChange">
+						<core:Item key="All" text="All Statuses"/>
+						<core:Item key="Submitted" text="Submitted"/>
+						<core:Item key="Under Review" text="Under Review"/>
+						<core:Item key="Document Verification" text="Document Verification"/>
+						<core:Item key="On Hold" text="On Hold"/>
+						<core:Item key="Approved" text="Approved"/>
+						<core:Item key="Settled" text="Settled"/>
+						<core:Item key="Rejected" text="Rejected"/>
+						<core:Item key="Cancelled" text="Cancelled"/>
+					</Select>
+					<Button text="Clear Filters" icon="sap-icon://clear-filter" type="Transparent" press="onClearFilters"/>
+					<Button text="Refresh" icon="sap-icon://refresh" type="Transparent" press="onRefresh"/>
+					<ToolbarSpacer/>
+					<Text text="Total Claims:"/>
+					<Text text="{view>/total}" class="totalNumber"/>
+					<ToolbarSpacer width="1rem"/>
+					<Text text="Showing:"/>
+					<Text text="{view>/showing}" class="showingNumber"/>
+					<ToolbarSpacer width="0.5rem"/>
+				</OverflowToolbar>
+				<!-- CLAIMS TABLE -->
+				<Table id="claimsTable" class="claimsTable" width="auto" items="{claims>/claims}" growing="true" growingThreshold="10"
+					updateFinished="onUpdateFinished" noDataText="No claims found">
+					<headerToolbar>
+						<Toolbar height="3rem">
+							<Title text="Registered Claims" level="H3"/>
+							<ToolbarSpacer/>
+							<Text text="Click a row to view details and status timeline"/>
+						</Toolbar>
+					</headerToolbar>
+					<columns>
+						<Column width="12%"><Text text="Claim ID"/></Column>
+						<Column minScreenWidth="Tablet" demandPopin="true" width="16%"><Text text="Policy Holder"/></Column>
+						<Column minScreenWidth="Tablet" demandPopin="true" width="14%"><Text text="Policy Number"/></Column>
+						<Column minScreenWidth="Tablet" demandPopin="true" width="14%"><Text text="Service Provider"/></Column>
+						<Column minScreenWidth="Tablet" demandPopin="true" width="12%"><Text text="Claim Date"/></Column>
+						<Column hAlign="End" width="12%"><Text text="Claim Amount (₹)"/></Column>
+						<Column hAlign="Center" width="14%"><Text text="Status"/></Column>
+						<Column width="8%" hAlign="Center"><Text text="Track"/></Column>
+					</columns>
+					<items>
+						<ColumnListItem type="Active" press="onTrackClaim">
+							<cells>
+								<ObjectIdentifier title="{claims>claimId}"/>
+								<Text text="{claims>firstName} {claims>lastName}"/>
+								<Text text="{claims>policyNumber}"/>
+								<Text text="{claims>providerName}"/>
+								<Text text="{path: 'claims>claimDate', formatter: '.formatDate'}"/>
+								<ObjectNumber number="{path: 'claims>totalAmount', formatter: '.formatAmount'}" unit="INR"/>
+								<ObjectStatus text="{claims>status}" state="{path: 'claims>status', formatter: '.formatStatusState'}"/>
+								<Button icon="sap-icon://tracking" type="Transparent" tooltip="View claim status"
+									press="onTrackClaim"/>
+							</cells>
+						</ColumnListItem>
+					</items>
+				</Table>
+			</VBox>
+		</content>
+	</Page>
+</mvc:View>

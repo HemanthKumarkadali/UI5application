@@ -1,0 +1,26 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+	<VBox width="100%" class="claimTimeline">
+		<VBox items="{detail>/history}" templateShareable="false">
+			<items>
+				<HBox width="100%" class="claimTimelineRow" alignItems="Stretch">
+					<VBox width="2.75rem" alignItems="Center" class="claimTimelineRail">
+						<core:Icon src="{path: 'detail>status', formatter: '.formatStatusIcon'}"
+							size="1.1rem"
+							class="claimTimelineIcon"/>
+					</VBox>
+					<VBox width="calc(100% - 2.75rem)" class="claimTimelineContent">
+						<HBox alignItems="Center" wrap="Wrap" class="sapUiTinyMarginBottom">
+							<ObjectStatus text="{detail>status}"
+								state="{path: 'detail>status', formatter: '.formatStatusState'}"
+								class="claimTimelineStatus"/>
+							<Text text="{path: 'detail>dateTime', formatter: '.formatDateTime'}"
+								class="claimTimelineTime sapUiSmallMarginBegin"/>
+						</HBox>
+						<Text text="{detail>remarks}" class="claimTimelineRemarks"/>
+						<Text text="By {detail>actor}" class="claimTimelineActor sapUiTinyMarginTop"/>
+					</VBox>
+				</HBox>
+			</items>
+		</VBox>
+	</VBox>
+</core:FragmentDefinition>
