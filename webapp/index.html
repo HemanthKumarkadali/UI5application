@@ -5,30 +5,67 @@
     <meta charset="UTF-8">
 
     <title>Insurance Claims Management</title>
-
-    <script
-        id="sap-ui-bootstrap"
-        src="resources/sap-ui-core.js"
-        data-sap-ui-libs="sap.m,sap.ui.layout"
-        data-sap-ui-theme="sap_belize"
-        data-sap-ui-compatVersion="edge"
-        data-sap-ui-async="true"
-        data-sap-ui-frameOptions="trusted"
-        data-sap-ui-bindingSyntax="complex"
-        data-sap-ui-resourceroots='{
-            "com.insurance.claimsClaimsManagement": ""
-        }'>
-    </script>
-
+    <link rel="icon" href="data:,">
     <link rel="stylesheet" type="text/css" href="css/style.css">
 
     <script>
-        sap.ui.getCore().attachInit(function () {
-            new sap.ui.core.ComponentContainer({
-                height: "100%",
-                name: "com.insurance.claimsClaimsManagement"
-            }).placeAt("content");
-        });
+        (function () {
+            "use strict";
+
+            // SAP WebIDE / Neo serves UI5 at project-root or server-root /resources,
+            // while the standalone npm start server serves it at /resources.
+            // Try each known location until sap-ui-core.js loads.
+            var aSources = [
+                "../resources/sap-ui-core.js",
+                "../../resources/sap-ui-core.js",
+                "/resources/sap-ui-core.js",
+                "resources/sap-ui-core.js"
+            ];
+
+            function initApp() {
+                if (!window.sap || !sap.ui) {
+                    return;
+                }
+                sap.ui.getCore().attachInit(function () {
+                    new sap.ui.core.ComponentContainer({
+                        height: "100%",
+                        name: "com.insurance.claimsClaimsManagement"
+                    }).placeAt("content");
+                });
+            }
+
+            function loadUI5(iIndex) {
+                if (iIndex >= aSources.length) {
+                    document.getElementById("content").innerHTML =
+                        '<div style="font-family:sans-serif;padding:2rem;color:#B00;">' +
+                        '<h2>SAPUI5 runtime could not be loaded</h2>' +
+                        '<p>Ensure <code>neo-app.json</code> maps <code>/resources</code> to the SAPUI5 service, ' +
+                        'or run the project locally with <code>npm install &amp;&amp; npm start</code>.</p>' +
+                        '</div>';
+                    return;
+                }
+
+                var oScript = document.createElement("script");
+                oScript.id = "sap-ui-bootstrap";
+                oScript.src = aSources[iIndex];
+                oScript.async = true;
+                oScript.setAttribute("data-sap-ui-libs", "sap.m,sap.ui.layout");
+                oScript.setAttribute("data-sap-ui-theme", "sap_belize");
+                oScript.setAttribute("data-sap-ui-compatVersion", "edge");
+                oScript.setAttribute("data-sap-ui-async", "true");
+                oScript.setAttribute("data-sap-ui-frameOptions", "trusted");
+                oScript.setAttribute("data-sap-ui-bindingSyntax", "complex");
+                oScript.setAttribute("data-sap-ui-resourceroots",
+                    '{"com.insurance.claimsClaimsManagement": ""}');
+                oScript.onload = initApp;
+                oScript.onerror = function () {
+                    loadUI5(iIndex + 1);
+                };
+                document.head.appendChild(oScript);
+            }
+
+            loadUI5(0);
+        })();
     </script>
 </head>
 
