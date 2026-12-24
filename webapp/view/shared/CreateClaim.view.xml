@@ -282,7 +282,7 @@
 
     <!-- CONFIRMATION POPUP BEFORE FINAL SUBMISSION -->
     <Dialog id="submitConfirmDialog" title="Confirm Claim Submission"
-        class="submitConfirmDialog" state="Warning" draggable="false">
+        class="submitConfirmDialog" draggable="false">
         <content>
             <VBox width="26rem" class="sapUiMediumMargin">
                 <Text text="Please review your claim before submitting. Once confirmed, the claim is registered with status 'Submitted' and can be tracked immediately."/>
