@@ -20,6 +20,14 @@ npm start
 
 Open `http://localhost:8080`.
 
+## Importing into SAP WebIDE
+
+1. In SAP WebIDE, choose **File → Import → Git Repository** (or **File → Import → File or Project from Workspace/ZIP** using a ZIP of this repository's `main` branch).
+2. All files and folders in the repository have WebIDE-compatible names (no spaces or parentheses).
+3. `.project.json` sets `webapp` as the source folder, `neo-app.json` maps `/resources` to SAPUI5 `1.52.13` and `/webapp/index.html` as the welcome file, and `manifest.json` declares `minUI5Version` `1.52.13`.
+4. After import, run `webapp/index.html` (or select the project and choose **Run**). Demo accounts are listed on the Login screen.
+5. The local `server.js` / `package.json` are only needed for standalone `npm start` execution and are ignored by WebIDE's UI5 build.
+
 ## Documentation
 
 See [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md) for roles, demo credentials, validation rules, mock data and the additional specifications required for a real-time claims creation application.
